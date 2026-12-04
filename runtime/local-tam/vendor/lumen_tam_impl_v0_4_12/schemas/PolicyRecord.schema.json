@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lumen://tam/v0.4/PolicyRecord",
+  "title": "PolicyRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.4"
+    },
+    "policy_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_kind": {
+      "enum": [
+        "CONSTITUTIONAL",
+        "SEMANTIC_TYPE",
+        "DESTINATION",
+        "RETENTION"
+      ]
+    },
+    "scope": {
+      "type": "object"
+    },
+    "requirements": {
+      "type": "object"
+    },
+    "change_authority_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "effective_from": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "policy_id",
+    "version",
+    "policy_kind",
+    "scope",
+    "requirements",
+    "change_authority_ref",
+    "effective_from"
+  ]
+}

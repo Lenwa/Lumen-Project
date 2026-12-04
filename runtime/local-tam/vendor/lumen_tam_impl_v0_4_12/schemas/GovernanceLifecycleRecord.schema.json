@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lumen://tam/v0.4/GovernanceLifecycleRecord",
+  "title": "GovernanceLifecycleRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.4"
+    },
+    "lifecycle_event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "transition_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lifecycle_seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "governance_state": {
+      "enum": [
+        "COMPLETE",
+        "ACTIVE_PENDING",
+        "BLOCKED_STABLE",
+        "FAILED",
+        "BRANCHED",
+        "QUARANTINED",
+        "SUPERSEDED",
+        "AUTHORITY_REVOKED",
+        "ABANDONED",
+        "ARCHIVED_UNRESOLVED"
+      ]
+    },
+    "prior_state_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "attempt_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "authority_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "effective_at": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "lifecycle_event_id",
+    "transition_id",
+    "lifecycle_seq",
+    "governance_state",
+    "authority_ref",
+    "effective_at"
+  ]
+}

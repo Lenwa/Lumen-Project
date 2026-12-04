@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lumen://tam/v0.4/EvidenceRef",
+  "title": "EvidenceRef",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.4"
+    },
+    "evidence_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_snapshot_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_contributions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "SourceContribution.schema.json"
+      }
+    },
+    "aggregate_authority_class": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "contamination_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "evidence_set_manifest": {
+      "anyOf": [
+        {
+          "$ref": "EvidenceSetManifest.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "source_ref",
+    "source_contributions"
+  ]
+}

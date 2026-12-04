@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lumen://tam/v0.4/AttemptRecord",
+  "title": "AttemptRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.4"
+    },
+    "attempt_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "transition_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "adjudication_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorization_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attempt_number": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "adapter_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "destination": {
+      "enum": [
+        "HISTORY",
+        "CURRENT_CANONICAL",
+        "NATIVE_MIRROR"
+      ]
+    },
+    "started_at": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "attempt_id",
+    "transition_id",
+    "adjudication_id",
+    "authorization_id",
+    "attempt_number",
+    "adapter_id",
+    "destination",
+    "started_at"
+  ]
+}

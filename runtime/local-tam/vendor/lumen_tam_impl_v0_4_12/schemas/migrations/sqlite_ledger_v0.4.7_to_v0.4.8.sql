@@ -1,0 +1,4 @@
+-- v0.4.7 -> v0.4.8 semantic/runtime authority hardening.
+-- No structural ledger DDL change is required. Runtime migration atomically
+-- advances schema_meta and the sealed trust_configuration only after exact
+-- predecessor validation and the pre-mutation startup gate.

@@ -1,0 +1,24 @@
+{
+  "fixture_only": true,
+  "policy_id": "lumen.tam.constitutional.fixture",
+  "version": "3",
+  "policy_kind": "CONSTITUTIONAL",
+  "scope": {"system": "Lumen TAM reference dry-run"},
+  "requirements": {
+    "self_bootstrap_forbidden": true,
+    "autonomous_enforcement_minimum": "HARD_ENFORCED",
+    "constitutional_change_requires": ["EXPLICIT_USER_AUTHORIZATION", "GOVERNED_CANONICAL_CHANGE"],
+    "network_dependency_for_core": false,
+    "semantic_equivalence_unknown_fails_closed": true,
+    "canonicalizer_upgrade_cannot_reset_consumed_authority": true,
+    "authorization_reissue_preserves_authority_instance": true,
+    "evidence_set_completeness_required_for_authoritative_inference": true,
+    "finality_exact_binding_required": true,
+    "unknown_evidence_lifetime_fails_closed": true
+  },
+  "change_authority_ref": "user+canonical",
+  "effective_from": "DRY_RUN_ONLY",
+  "schema_version": "0.3",
+  "parent_version": "2",
+  "supersedes": "2"
+}

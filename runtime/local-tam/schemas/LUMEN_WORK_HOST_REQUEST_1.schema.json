@@ -1,0 +1,288 @@
+{
+  "$id": "LUMEN-WORK-HOST-REQUEST-1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "object_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "operation": {
+          "const": "READ_EXACT_OBJECT"
+        },
+        "request_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema": {
+          "const": "LUMEN-WORK-HOST-REQUEST-1",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "operation",
+        "request_id",
+        "object_id"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "host_cycle": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "observation_generation": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "operation": {
+          "const": "READ_EXACT_PATH"
+        },
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "request_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema": {
+          "const": "LUMEN-WORK-HOST-REQUEST-1",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "operation",
+        "request_id",
+        "path",
+        "host_cycle",
+        "observation_generation"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "const": "CREATE_EXACT_FILE_IF_ABSENT"
+        },
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "payload_byte_length": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "payload_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "payload_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "request_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema": {
+          "const": "LUMEN-WORK-HOST-REQUEST-1",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "operation",
+        "request_id",
+        "path",
+        "payload_sha256",
+        "payload_byte_length",
+        "payload_path"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "host_cycle": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "observation_generation": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "operation": {
+          "const": "LIST_EXACT_PREFIX_PATHS"
+        },
+        "prefix": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "request_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema": {
+          "const": "LUMEN-WORK-HOST-REQUEST-1",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "operation",
+        "request_id",
+        "prefix",
+        "host_cycle",
+        "observation_generation"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "folder_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "folder_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "host_cycle": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "observation_generation": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "operation": {
+          "const": "LIST_EXACT_FOLDER_OBJECTS"
+        },
+        "request_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema": {
+          "const": "LUMEN-WORK-HOST-REQUEST-1",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "operation",
+        "request_id",
+        "folder_id",
+        "folder_path",
+        "host_cycle",
+        "observation_generation"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "expected_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "object_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "operation": {
+          "const": "READ_EXACT_OBJECT_WITH_METADATA"
+        },
+        "request_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema": {
+          "const": "LUMEN-WORK-HOST-REQUEST-1",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "operation",
+        "request_id",
+        "object_id",
+        "expected_path"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "const": "READ_BOUND_SOURCE"
+        },
+        "request_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema": {
+          "const": "LUMEN-WORK-HOST-REQUEST-1",
+          "type": "string"
+        },
+        "source_ref": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "operation",
+        "request_id",
+        "source_ref"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "host_cycle": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "observation_generation": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "operation": {
+          "const": "OBSERVE_EXACT_PATH"
+        },
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "request_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema": {
+          "const": "LUMEN-WORK-HOST-REQUEST-1",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "operation",
+        "request_id",
+        "path",
+        "host_cycle",
+        "observation_generation"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "Lumen Work Host Request"
+}

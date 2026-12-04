@@ -1,0 +1,501 @@
+{
+  "$id": "LUMEN-WORK-HOST-RESPONSE-1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "content_b64"
+          ]
+        },
+        {
+          "required": [
+            "content_path"
+          ]
+        }
+      ],
+      "properties": {
+        "content_b64": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "content_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "object_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "operation": {
+          "const": "READ_EXACT_OBJECT"
+        },
+        "request_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema": {
+          "const": "LUMEN-WORK-HOST-RESPONSE-1",
+          "type": "string"
+        },
+        "status": {
+          "const": "OK"
+        }
+      },
+      "required": [
+        "schema",
+        "operation",
+        "request_id",
+        "status",
+        "object_id"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "content_b64"
+          ]
+        },
+        {
+          "required": [
+            "content_path"
+          ]
+        }
+      ],
+      "properties": {
+        "content_b64": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "content_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "operation": {
+          "const": "READ_EXACT_PATH"
+        },
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "request_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema": {
+          "const": "LUMEN-WORK-HOST-RESPONSE-1",
+          "type": "string"
+        },
+        "status": {
+          "const": "OK"
+        }
+      },
+      "required": [
+        "schema",
+        "operation",
+        "request_id",
+        "status",
+        "path"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "const": "READ_EXACT_PATH"
+        },
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "request_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema": {
+          "const": "LUMEN-WORK-HOST-RESPONSE-1",
+          "type": "string"
+        },
+        "status": {
+          "const": "ABSENT"
+        }
+      },
+      "required": [
+        "schema",
+        "operation",
+        "request_id",
+        "status",
+        "path"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "object_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "operation": {
+          "const": "CREATE_EXACT_FILE_IF_ABSENT"
+        },
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "request_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "schema": {
+          "const": "LUMEN-WORK-HOST-RESPONSE-1",
+          "type": "string"
+        },
+        "status": {
+          "const": "CREATED"
+        }
+      },
+      "required": [
+        "schema",
+        "operation",
+        "request_id",
+        "status",
+        "path",
+        "object_id"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "const": "LIST_EXACT_PREFIX_PATHS"
+        },
+        "paths": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "prefix": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "request_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema": {
+          "const": "LUMEN-WORK-HOST-RESPONSE-1",
+          "type": "string"
+        },
+        "status": {
+          "const": "OK"
+        }
+      },
+      "required": [
+        "schema",
+        "operation",
+        "request_id",
+        "status",
+        "prefix",
+        "paths"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "folder_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "folder_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "objects": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "mime_type": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "object_id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "path": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "revision": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "object_id",
+              "path",
+              "mime_type"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "operation": {
+          "const": "LIST_EXACT_FOLDER_OBJECTS"
+        },
+        "request_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema": {
+          "const": "LUMEN-WORK-HOST-RESPONSE-1",
+          "type": "string"
+        },
+        "status": {
+          "const": "OK"
+        }
+      },
+      "required": [
+        "schema",
+        "operation",
+        "request_id",
+        "status",
+        "folder_id",
+        "folder_path",
+        "objects"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "content_b64"
+          ]
+        },
+        {
+          "required": [
+            "content_path"
+          ]
+        }
+      ],
+      "properties": {
+        "content_b64": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "content_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "mime_type": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "object_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "operation": {
+          "const": "READ_EXACT_OBJECT_WITH_METADATA"
+        },
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "request_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "schema": {
+          "const": "LUMEN-WORK-HOST-RESPONSE-1",
+          "type": "string"
+        },
+        "status": {
+          "const": "OK"
+        }
+      },
+      "required": [
+        "schema",
+        "operation",
+        "request_id",
+        "status",
+        "object_id",
+        "path",
+        "mime_type"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "content_b64"
+          ]
+        },
+        {
+          "required": [
+            "content_path"
+          ]
+        }
+      ],
+      "properties": {
+        "content_b64": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "content_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "operation": {
+          "const": "READ_BOUND_SOURCE"
+        },
+        "request_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema": {
+          "const": "LUMEN-WORK-HOST-RESPONSE-1",
+          "type": "string"
+        },
+        "source_ref": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "status": {
+          "const": "OK"
+        }
+      },
+      "required": [
+        "schema",
+        "operation",
+        "request_id",
+        "status",
+        "source_ref"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "content_b64"
+          ]
+        },
+        {
+          "required": [
+            "content_path"
+          ]
+        }
+      ],
+      "properties": {
+        "content_b64": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "content_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "object_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "operation": {
+          "const": "OBSERVE_EXACT_PATH"
+        },
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "request_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "schema": {
+          "const": "LUMEN-WORK-HOST-RESPONSE-1",
+          "type": "string"
+        },
+        "status": {
+          "const": "OK"
+        }
+      },
+      "required": [
+        "schema",
+        "operation",
+        "request_id",
+        "status",
+        "path",
+        "object_id"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "const": "OBSERVE_EXACT_PATH"
+        },
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "request_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema": {
+          "const": "LUMEN-WORK-HOST-RESPONSE-1",
+          "type": "string"
+        },
+        "status": {
+          "const": "ABSENT"
+        }
+      },
+      "required": [
+        "schema",
+        "operation",
+        "request_id",
+        "status",
+        "path"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "Lumen Work Host Response"
+}

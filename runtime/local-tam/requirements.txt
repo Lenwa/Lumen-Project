@@ -1,0 +1,4 @@
+# Runtime baseline: Python >=3.11. Ed25519 production authority paths require
+# this exact supported provider version. Non-cryptographic entry points remain
+# lazy-importable with stdlib only; authority operations fail closed if absent.
+cryptography==46.0.0

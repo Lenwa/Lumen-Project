@@ -1,0 +1,2 @@
+-- v0.4.11 -> v0.4.12 rotates sealed deployment trust roots only; canonical DDL is unchanged.
+-- Runtime migration validates the exact pinned v0.4.11 trust row before replacing it with the v0.4.12 sealed bootstrap.

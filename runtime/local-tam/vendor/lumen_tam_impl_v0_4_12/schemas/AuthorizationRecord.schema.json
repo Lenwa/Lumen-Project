@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lumen://tam/v0.4.7/AuthorizationRecord",
+  "title": "AuthorizationRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "authorization_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "transition_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attempt_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "adjudication_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "destination": {
+      "enum": [
+        "HISTORY",
+        "CURRENT_CANONICAL",
+        "NATIVE_MIRROR"
+      ]
+    },
+    "governed_subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload_identity": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "operation_payload_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "policy_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authority_basis_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "precondition_snapshot": {
+      "type": "object"
+    },
+    "authorized_completion_criterion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "effect_budget": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "effects_consumed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "auth_state": {
+      "enum": [
+        "ISSUED",
+        "RESERVED",
+        "RESERVED_UNCERTAIN",
+        "CONSUMED",
+        "RELEASED",
+        "REVOKED",
+        "EXPIRED"
+      ]
+    },
+    "issued_at": {
+      "type": "string"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "compensation_budget": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "semantic_effect_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "canonical_effect_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authority_instance_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issuer_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issuer_proof_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "route_enforcement_snapshot": {
+      "enum": [
+        "HARD_ENFORCED",
+        "MEDIATED",
+        "PROCEDURAL_ONLY"
+      ]
+    },
+    "effect_kind": {
+      "enum": [
+        "PRIMARY",
+        "COMPENSATION"
+      ]
+    },
+    "compensation_target_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dedupe_evidence_valid_until": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "semantic_identity_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authority_decision_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reissued_from_authorization_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "capability_snapshot_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "capability_epoch": {
+      "type": "string",
+      "minLength": 1
+    },
+    "durability_profile_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "semantic_migration_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "compensation_root_effect_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "compensation_parent_effect_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "compensation_depth": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "max_compensation_depth": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "schema_version": {
+      "const": "0.4.7"
+    },
+    "destination_instance_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "authorization_id",
+    "transition_id",
+    "attempt_id",
+    "adjudication_id",
+    "destination",
+    "destination_instance_ref",
+    "governed_subject",
+    "payload_identity",
+    "operation_payload_digest",
+    "policy_id",
+    "policy_version",
+    "authority_basis_refs",
+    "precondition_snapshot",
+    "authorized_completion_criterion",
+    "effect_budget",
+    "effects_consumed",
+    "auth_state",
+    "issued_at",
+    "expires_at",
+    "compensation_budget",
+    "semantic_effect_key",
+    "canonical_effect_version",
+    "authority_instance_ref",
+    "issuer_ref",
+    "issuer_proof_ref",
+    "route_enforcement_snapshot",
+    "effect_kind",
+    "compensation_target_ref",
+    "dedupe_evidence_valid_until",
+    "semantic_identity_ref",
+    "authority_decision_ref",
+    "reissued_from_authorization_ref",
+    "capability_snapshot_ref",
+    "capability_epoch",
+    "durability_profile_version",
+    "semantic_migration_ref",
+    "compensation_root_effect_ref",
+    "compensation_parent_effect_ref",
+    "compensation_depth",
+    "max_compensation_depth",
+    "schema_version"
+  ]
+}

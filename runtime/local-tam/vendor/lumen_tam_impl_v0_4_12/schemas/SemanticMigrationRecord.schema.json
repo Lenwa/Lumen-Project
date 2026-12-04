@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lumen://tam/v0.4/SemanticMigrationRecord",
+  "title": "SemanticMigrationRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.4"
+    },
+    "migration_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "route_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "predecessor_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "predecessor_effect_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "predecessor_semantic_identity_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "successor_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "successor_effect_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "successor_semantic_identity_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "relation": {
+      "enum": [
+        "SEMANTICALLY_EQUIVALENT",
+        "SEMANTICALLY_DISTINCT",
+        "UNKNOWN"
+      ]
+    },
+    "issuer_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "proof_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "migration_ref",
+    "route_id",
+    "predecessor_version",
+    "predecessor_effect_key",
+    "predecessor_semantic_identity_ref",
+    "successor_version",
+    "successor_effect_key",
+    "successor_semantic_identity_ref",
+    "relation",
+    "issuer_ref",
+    "proof_ref"
+  ]
+}

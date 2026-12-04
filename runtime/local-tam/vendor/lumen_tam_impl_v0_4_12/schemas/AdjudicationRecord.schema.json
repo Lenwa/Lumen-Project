@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lumen://tam/v0.4/AdjudicationRecord",
+  "title": "AdjudicationRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.4"
+    },
+    "adjudication_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "transition_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "precondition_snapshot": {
+      "type": "object"
+    },
+    "adjudication_disposition": {
+      "enum": [
+        "NO_CHANGE",
+        "REJECT",
+        "DEFER",
+        "ROUTE_HISTORY",
+        "ROUTE_CANONICAL",
+        "ROUTE_NATIVE_MIRROR",
+        "BRANCH",
+        "QUARANTINE"
+      ]
+    },
+    "authorized_completion_criterion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_snapshot_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "adjudication_id",
+    "transition_id",
+    "policy_id",
+    "policy_version",
+    "precondition_snapshot",
+    "adjudication_disposition",
+    "evidence_snapshot_refs"
+  ]
+}

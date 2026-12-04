@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lumen://tam/v0.4/FinalityEvidence",
+  "title": "FinalityEvidence",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.4"
+    },
+    "finality_status": {
+      "enum": [
+        "COMMITTED",
+        "NON_COMMITTED",
+        "INCONCLUSIVE"
+      ]
+    },
+    "route_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authoritative": {
+      "type": "boolean"
+    },
+    "checked_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "finality_policy_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authority_instance_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "semantic_identity_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reservation_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "destination_transaction_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "issuer_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "observation_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reservation_epoch_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "finality_status",
+    "route_id",
+    "evidence_ref",
+    "authoritative",
+    "checked_at",
+    "finality_policy_version",
+    "authority_instance_ref",
+    "semantic_identity_ref",
+    "reservation_ref",
+    "issuer_ref"
+  ]
+}

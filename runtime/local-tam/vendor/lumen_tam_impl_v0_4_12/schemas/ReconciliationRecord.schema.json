@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lumen://tam/v0.4/ReconciliationRecord",
+  "title": "ReconciliationRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.4"
+    },
+    "reconciliation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "transition_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attempt_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorized_completion_criterion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "governance_state": {
+      "enum": [
+        "COMPLETE",
+        "ACTIVE_PENDING",
+        "BLOCKED_STABLE",
+        "FAILED",
+        "BRANCHED",
+        "QUARANTINED",
+        "SUPERSEDED",
+        "ABANDONED",
+        "ARCHIVED_UNRESOLVED"
+      ]
+    },
+    "reconciled_at": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "reconciliation_id",
+    "transition_id",
+    "attempt_id",
+    "authorized_completion_criterion",
+    "observed_evidence_refs",
+    "governance_state",
+    "reconciled_at"
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lumen://tam/v0.4.8/RevocationVerdict",
+  "title": "RevocationVerdict",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "verdict_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "challenged_checkpoint_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "challenged_transition_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "disposition": {
+      "enum": [
+        "INSUFFICIENT_RETROSPECTIVE_EVIDENCE",
+        "FORWARD_SUPERSESSION",
+        "RETROSPECTIVE_AUTHORITY_REVOCATION"
+      ]
+    },
+    "revocation_root_transition_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "greatest_verified_valid_ancestor_checkpoint_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "affected_descendant_transition_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "policy_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decided_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verdict_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "verdict_id",
+    "evidence_id",
+    "challenged_checkpoint_hash",
+    "challenged_transition_id",
+    "disposition",
+    "revocation_root_transition_id",
+    "greatest_verified_valid_ancestor_checkpoint_hash",
+    "affected_descendant_transition_ids",
+    "reason_codes",
+    "policy_id",
+    "policy_version",
+    "decided_at",
+    "verdict_digest"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "RETROSPECTIVE_AUTHORITY_REVOCATION"
+          }
+        },
+        "required": [
+          "disposition"
+        ]
+      },
+      "then": {
+        "properties": {
+          "revocation_root_transition_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "greatest_verified_valid_ancestor_checkpoint_hash": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "revocation_root_transition_id": {
+            "type": "null"
+          },
+          "greatest_verified_valid_ancestor_checkpoint_hash": {
+            "type": "null"
+          },
+          "affected_descendant_transition_ids": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
+}

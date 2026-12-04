@@ -1,0 +1,1 @@
+-- v0.4.8 -> v0.4.9 changes startup/preflight code only; canonical DDL is unchanged.

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lumen://tam/v0.4/EvidenceSetManifest",
+  "title": "EvidenceSetManifest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.4"
+    },
+    "manifest_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_contribution_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "expected_set_digest": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "completeness_required": {
+      "type": "boolean"
+    },
+    "snapshot_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "expected_contribution_fingerprints": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "adjudication_snapshot_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "adjudication_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "manifest_id",
+    "expected_contribution_ids",
+    "expected_set_digest",
+    "expected_count",
+    "completeness_required",
+    "expected_contribution_fingerprints"
+  ]
+}

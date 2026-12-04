@@ -1,0 +1,23 @@
+{
+  "fixture_only": true,
+  "policy_id": "lumen.tam.constitutional.fixture",
+  "version": "2",
+  "policy_kind": "CONSTITUTIONAL",
+  "scope": {
+    "system": "Lumen TAM reference dry-run"
+  },
+  "requirements": {
+    "self_bootstrap_forbidden": true,
+    "autonomous_enforcement_minimum": "HARD_ENFORCED",
+    "constitutional_change_requires": [
+      "EXPLICIT_USER_AUTHORIZATION",
+      "GOVERNED_CANONICAL_CHANGE"
+    ],
+    "network_dependency_for_core": false
+  },
+  "change_authority_ref": "user+canonical",
+  "effective_from": "DRY_RUN_ONLY",
+  "schema_version": "0.2",
+  "parent_version": "1",
+  "supersedes": "1"
+}

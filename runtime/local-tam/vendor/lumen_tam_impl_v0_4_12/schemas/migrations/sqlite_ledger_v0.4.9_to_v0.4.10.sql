@@ -1,0 +1,1 @@
+-- v0.4.9 -> v0.4.10 changes AuthorizationRecord migration preflight validation only; canonical DDL is unchanged.

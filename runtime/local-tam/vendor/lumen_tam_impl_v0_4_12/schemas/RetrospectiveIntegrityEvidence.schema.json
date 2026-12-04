@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lumen://tam/v0.4.8/RetrospectiveIntegrityEvidence",
+  "title": "RetrospectiveIntegrityEvidence",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "evidence_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "detected_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trigger": {
+      "enum": [
+        "LINEAGE_CHECKPOINT_CONTRADICTION",
+        "DETERMINISTIC_REPLAY_FAILURE",
+        "ADMISSION_INVARIANT_EVIDENCE",
+        "HUMAN_GOVERNANCE_AUDIT"
+      ]
+    },
+    "historically_authoritative": {
+      "type": "boolean"
+    },
+    "challenged_checkpoint_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "challenged_transition_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "challenged_transition_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "challenged_transaction_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "commit_record_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "predecessor_checkpoint_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lineage_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "genesis_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "breach_class": {
+      "enum": [
+        "FORWARD_CORRECTION",
+        "LINEAGE_IMPOSSIBLE",
+        "COMMIT_HASH_MISMATCH",
+        "DETERMINISTIC_REPLAY_MISMATCH",
+        "INVALID_ACCEPTANCE_PROOF",
+        "ADMISSION_SCHEMA_INVARIANT_FALSE",
+        "OTHER_DETERMINISTIC_ADMISSION_BREACH"
+      ]
+    },
+    "hard_invariant_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "governing_protocol_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "validator_or_replay_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "validator_or_replay_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_value_or_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "observed_value_or_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "delta_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "acceptance_proof_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "replay_input_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "state_object_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lineage_record_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "checkpoint_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "first_invalid_transition_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "greatest_verified_valid_ancestor_checkpoint_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "affected_descendant_transition_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "evidence_complete": {
+      "type": "boolean"
+    },
+    "provenance_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "evidence_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "evidence_id",
+    "detected_at",
+    "trigger",
+    "historically_authoritative",
+    "challenged_checkpoint_hash",
+    "challenged_transition_count",
+    "challenged_transition_id",
+    "challenged_transaction_id",
+    "commit_record_hash",
+    "predecessor_checkpoint_hash",
+    "lineage_id",
+    "genesis_hash",
+    "breach_class",
+    "hard_invariant_id",
+    "governing_protocol_version",
+    "validator_or_replay_id",
+    "validator_or_replay_version",
+    "expected_value_or_hash",
+    "observed_value_or_hash",
+    "delta_ref",
+    "acceptance_proof_ref",
+    "replay_input_refs",
+    "state_object_ref",
+    "lineage_record_refs",
+    "checkpoint_ref",
+    "first_invalid_transition_id",
+    "greatest_verified_valid_ancestor_checkpoint_hash",
+    "affected_descendant_transition_ids",
+    "evidence_complete",
+    "provenance_refs",
+    "evidence_digest"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "breach_class": {
+            "enum": [
+              "LINEAGE_IMPOSSIBLE",
+              "COMMIT_HASH_MISMATCH",
+              "DETERMINISTIC_REPLAY_MISMATCH",
+              "INVALID_ACCEPTANCE_PROOF",
+              "ADMISSION_SCHEMA_INVARIANT_FALSE",
+              "OTHER_DETERMINISTIC_ADMISSION_BREACH"
+            ]
+          }
+        },
+        "required": [
+          "breach_class"
+        ]
+      },
+      "then": {
+        "properties": {
+          "provenance_refs": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

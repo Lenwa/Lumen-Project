@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lumen://tam/v0.4/SourceContribution",
+  "title": "SourceContribution",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.4"
+    },
+    "origin_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "origin_authority_class": {
+      "type": "string",
+      "minLength": 1
+    },
+    "current_authority_class": {
+      "type": "string",
+      "minLength": 1
+    },
+    "independence_group_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "independence_status": {
+      "enum": [
+        "VERIFIED_INDEPENDENT",
+        "SAME_SOURCE_FAMILY",
+        "DERIVED_OR_COPIED",
+        "UNKNOWN"
+      ]
+    },
+    "transformation_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "elevation_event_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_snapshot_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "contribution_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "root_origin_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "root_snapshot_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lineage_path_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "root_attestation_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "origin_ref",
+    "origin_authority_class",
+    "current_authority_class",
+    "independence_status"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "GENESIS": [
+    "ACTIVE_PENDING",
+    "BLOCKED_STABLE",
+    "BRANCHED",
+    "QUARANTINED",
+    "FAILED"
+  ],
+  "ACTIVE_PENDING": [
+    "ACTIVE_PENDING",
+    "BLOCKED_STABLE",
+    "FAILED",
+    "SUPERSEDED",
+    "ABANDONED",
+    "ARCHIVED_UNRESOLVED",
+    "COMPLETE"
+  ],
+  "BLOCKED_STABLE": [
+    "BLOCKED_STABLE",
+    "ACTIVE_PENDING",
+    "SUPERSEDED",
+    "ABANDONED",
+    "ARCHIVED_UNRESOLVED"
+  ],
+  "BRANCHED": [
+    "BRANCHED",
+    "SUPERSEDED",
+    "ABANDONED",
+    "ARCHIVED_UNRESOLVED"
+  ],
+  "QUARANTINED": [
+    "QUARANTINED",
+    "SUPERSEDED",
+    "ABANDONED",
+    "ARCHIVED_UNRESOLVED"
+  ],
+  "FAILED": [
+    "ACTIVE_PENDING",
+    "BLOCKED_STABLE",
+    "SUPERSEDED",
+    "ABANDONED",
+    "ARCHIVED_UNRESOLVED"
+  ],
+  "COMPLETE": [
+    "SUPERSEDED"
+  ],
+  "SUPERSEDED": [],
+  "ABANDONED": [],
+  "ARCHIVED_UNRESOLVED": [],
+  "schema_version": "0.4",
+  "notes": "v0.4 retains the allowed lifecycle graph and atomic event+head CAS; capability/reservation/finality freshness are enforced in separate typed records."
+}

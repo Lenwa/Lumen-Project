@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lumen://tam/v0.4/TransitionRecord",
+  "title": "TransitionRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.4"
+    },
+    "transition_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "producer_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "semantic_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "governed_subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requested_destination": {
+      "enum": [
+        "NO_WRITE",
+        "HISTORY",
+        "CURRENT_CANONICAL",
+        "NATIVE_MIRROR"
+      ]
+    },
+    "requested_effect": {
+      "type": "string",
+      "minLength": 1
+    },
+    "producer_expected_state_proposal": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "payload_identity": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "authority_basis_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "semantic_effect_key": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "canonical_effect_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "authority_instance_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "semantic_identity_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "transition_id",
+    "created_at",
+    "producer_ref",
+    "semantic_type",
+    "governed_subject",
+    "requested_destination",
+    "requested_effect",
+    "authority_basis_refs"
+  ]
+}
